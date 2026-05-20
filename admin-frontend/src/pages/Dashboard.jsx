@@ -194,7 +194,7 @@ function Dashboard() {
   return (
     <div className="dashboard">
       <div className="dashboard-top">
-        <h1 className="dashboard-title">Pharmacy Admin Dashboard</h1>
+        <h1 className="dashboard-title">E-Pharmacy Admin </h1>
 
         <div className="top-buttons">
           <button

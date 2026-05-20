@@ -6,7 +6,7 @@ function Register() {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    name: "",
+    fullName: "",
     email: "",
     password: "",
   });
@@ -25,13 +25,9 @@ function Register() {
       await API.post("/suppliers/register", formData);
 
       alert("Supplier Registration Successful");
-
       navigate("/");
     } catch (error) {
-      alert(
-        error.response?.data?.message ||
-          "Registration Failed"
-      );
+      alert(error.response?.data?.message || "Registration Failed");
     }
   };
 
@@ -47,19 +43,14 @@ function Register() {
         Home
       </button>
 
-      <form
-        className="auth-card"
-        onSubmit={handleRegister}
-      >
-        <h2 className="auth-title">
-          Supplier Register
-        </h2>
+      <form className="auth-card" onSubmit={handleRegister}>
+        <h2 className="auth-title">Supplier Register</h2>
 
         <input
           type="text"
-          name="name"
+          name="fullName"
           placeholder="Full Name"
-          value={formData.name}
+          value={formData.fullName}
           onChange={handleChange}
           required
         />
@@ -87,7 +78,7 @@ function Register() {
         </button>
 
         <div className="auth-links">
-          <Link to="/">Already have account? Login</Link>
+          <Link to="/">Already have an account? Login</Link>
         </div>
       </form>
     </div>

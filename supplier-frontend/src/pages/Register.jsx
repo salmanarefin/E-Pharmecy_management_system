@@ -1,48 +1,63 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import API from "../services/api";
 
 function Register() {
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({
+  const [formData, setFormData] = useState({
     fullName: "",
     email: "",
     password: "",
   });
 
   const handleChange = (e) => {
-    setForm({
-      ...form,
+    setFormData({
+      ...formData,
       [e.target.name]: e.target.value,
     });
   };
 
-  const handleSubmit = async (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
 
     try {
       await API.post("/auth/register", {
-        fullName: form.fullName,
-        email: form.email,
-        password: form.password,
+        fullName: formData.fullName,
+        email: formData.email,
+        password: formData.password,
         role: "supplier",
       });
 
       alert("Supplier Registration Successful");
+
       navigate("/");
     } catch (error) {
-      alert(error.response?.data?.message || "Registration Failed");
+      console.log(error);
+
+      alert(
+        error.response?.data?.message ||
+          "Registration Failed"
+      );
     }
   };
 
   return (
-    <div className="min-h-screen flex justify-center items-center bg-gray-100">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white p-8 rounded shadow-md w-[350px]"
+    <div className="auth-page">
+
+      <button
+        type="button"
+        className="supplierHomeBtn"
+        onClick={() => {
+          window.location.href = "http://localhost:5175";
+        }}
       >
-        <h2 className="text-3xl font-bold text-center mb-6">
+        Home
+      </button>
+
+      <form className="auth-card" onSubmit={handleRegister}>
+
+        <h2 className="auth-title">
           Supplier Register
         </h2>
 
@@ -50,8 +65,7 @@ function Register() {
           type="text"
           name="fullName"
           placeholder="Full Name"
-          className="w-full border p-2 mb-4 rounded"
-          value={form.fullName}
+          value={formData.fullName}
           onChange={handleChange}
           required
         />
@@ -60,8 +74,7 @@ function Register() {
           type="email"
           name="email"
           placeholder="Email"
-          className="w-full border p-2 mb-4 rounded"
-          value={form.email}
+          value={formData.email}
           onChange={handleChange}
           required
         />
@@ -70,15 +83,24 @@ function Register() {
           type="password"
           name="password"
           placeholder="Password"
-          className="w-full border p-2 mb-4 rounded"
-          value={form.password}
+          value={formData.password}
           onChange={handleChange}
           required
         />
 
-        <button className="w-full bg-blue-600 text-white p-2 rounded">
+        <button
+          type="submit"
+          className="auth-btn"
+        >
           Register
         </button>
+
+        <div className="auth-links">
+          <Link to="/">
+            Already have an account? Login
+          </Link>
+        </div>
+
       </form>
     </div>
   );
